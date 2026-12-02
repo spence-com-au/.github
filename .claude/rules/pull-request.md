@@ -33,6 +33,6 @@
     --header "Authorization: Bearer $(gh auth token)" \
     --no-progress-meter \
     --request POST \
-    "https://uploads.github.com/user-attachments/assets?name=${FILE}&content_type=image/png&repository_id=$(gh api repos/{owner}/{repo} --jq .id)" \
+    "https://uploads.github.com/user-attachments/assets?name=$(basename "${FILE}")&content_type=image/png&repository_id=$(gh api repos/{owner}/{repo} --jq .id)" \
   | jq --exit-status --raw-output .url
   ```
