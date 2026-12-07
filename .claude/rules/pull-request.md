@@ -9,6 +9,9 @@
   gets no review, and marking it ready starts none, so the approval it needs waits for its next push.
 - **A pull request is not done when it is opened.** It is reviewed automatically, and again on every push, so each fix
   can draw new feedback. Watch it after submitting, and keep addressing the reviews and failing checks until it merges.
+- **A vendored or generated file needs no review.** It was not written by hand and cannot be read by hand, so a diff
+  that updates a vendored dataset or a regenerated artefact is judged on what produced it, not the bytes it carries.
+  Check the source or the generator rather than reading the lines.
 - **Ask whether a pull request should merge itself.** `gh pr merge --auto --squash` hands it to GitHub, which merges the
   moment the checks pass and the review approves — with nobody looking at it again. That is the user's call rather than
   a default to assume either way, so when they have not said, ask before opening it, and leave auto-merge off until they
