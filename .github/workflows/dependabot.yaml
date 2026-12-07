@@ -37,6 +37,9 @@ jobs:
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews" -f event=APPROVE -f
           commit_id="${HEAD_SHA}" -f body="${BODY}"
 
-      # Pinned too, so a commit pushed between the run being queued and approving is never merged on its approval.
+      # `--delete-branch` because each repository's `delete_branch_on_merge` setting is on but does not fire when
+      # `github-actions[bot]` merges through auto-merge, so the Dependabot branches would otherwise outlast the pull
+      # request. Pinned too, so a commit pushed between the run being queued and approving is never merged on its
+      # approval.
       - name: 'Enable auto-merge'
-        run: 'gh pr merge --auto --squash --match-head-commit "${HEAD_SHA}" "${PR_URL}"'
+        run: 'gh pr merge --auto --squash --delete-branch --match-head-commit "${HEAD_SHA}" "${PR_URL}"'
