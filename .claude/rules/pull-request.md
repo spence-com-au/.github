@@ -29,13 +29,7 @@
     shows the new state alone.
   - **Where to put them.** Upload them through the [uploads.sh](https://uploads.sh/docs/mcp) MCP server, whose GitHub
     App lists them in one comment on the PR and keeps it current. Call `sign_upload_url` with `repo`, the filenames and
-    either `branch` before the PR exists or `pr` after, and run the `curl` line it returns for each file, which prints
-    the uploaded file's `key`. Pass `state` as `before` for `master`'s and `after` for the branch's, so the comment
-    pairs them, and upload a retaken one under the same filename, which replaces it in place. Then call `promote` when
-    the PR opens, to move the staged ones onto it, or `comment` after uploading to an open one, to list the new ones —
-    in a private repository, only once the check below has passed.
-  - **Keep a private repository's screenshots unguessable.** uploads.sh serves a file to anyone holding its URL, so in a
-    repository that `gh repo view --json visibility` shows private, upload one file first and check that the `key` its
-    `curl` prints starts with `gh/private/`, the random prefix the App gives a repository it can see is private. One
-    that does not is guessable from the repository's name: `delete` that file, upload nothing more, call neither
-    `promote` nor `comment`, and say so.
+    either `branch` before the PR exists or `pr` after, and run the `curl` line it returns for each file. Pass `state`
+    as `before` for `master`'s and `after` for the branch's, so the comment pairs them, and upload a retaken one under
+    the same filename, which replaces it in place. Then call `promote` when the PR opens, to move the staged ones onto
+    it, or `comment` after uploading to an open one, to list the new ones.
