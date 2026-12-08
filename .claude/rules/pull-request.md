@@ -25,10 +25,19 @@
     reshapes something the UI already drew — a bug fix, a redesign, a restyle — shows the old state beside the new one,
     so a reviewer sees what changed without having to imagine either. A pure addition, where nothing was there before,
     shows the new state alone.
-  - **Where to put them.** Reference each image in the PR body by its local path, as `![Before](./before.png)`, and pass
-    the file to `gh pr create --attach`, which uploads it to GitHub and rewrites the reference to the uploaded URL, so
-    nothing lands on the branch. The body rather than a comment, because the body is what a reviewer reads first and the
-    one place that can always show the current state: when a later push changes what the UI draws, take the screenshots
-    again and replace them there, rather than leaving the old set in place or posting a new set in a comment. Pass the
-    whole body to `gh pr edit --body-file` alongside `--attach`, since `--attach` on its own appends the new set below
-    the old one.
+  - **Where to put them.** Upload them rather than committing them, and into the PR body rather than a comment, because
+    the body is what a reviewer reads first and the one place that can always show the current state: when a later push
+    changes what the UI draws, take the screenshots again and replace them there, rather than leaving the old set in
+    place or posting a new set in a comment. Where they upload to depends on whether `gh repo view --json visibility`
+    shows the repository public:
+    - **A public repository** hosts them on [uploads.sh](https://uploads.sh/docs/mcp), through its MCP server at
+      `https://agents.uploads.sh/mcp`. Once the PR is open, call `sign_upload_url` with `repo`, `pr` and the filenames,
+      run the `curl` line it returns for each file and put each result's `embedUrl` in the body as an image, with
+      `gh pr edit --body-file`. Skip the follow-up `comment` call the tool asks for, which would post them in a comment
+      as well. An upload under the same filename replaces the image at the same URL, so the body changes only when the
+      set does.
+    - **A private repository** keeps them on GitHub, since anyone holding an uploads.sh URL can open it however private
+      the repository. Reference each image in the body by its local path, as `![Before](./before.png)`, and pass the
+      file to `gh pr create --attach`, which uploads it and rewrites the reference to the uploaded URL. A later set goes
+      through `gh pr edit --body-file` with the whole body alongside `--attach`, since `--attach` on its own appends it
+      below the old one.
