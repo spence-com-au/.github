@@ -1,8 +1,12 @@
 ---
 name: 'Claude Review'
-run-name: 'Reviewing #${{ github.event.pull_request.number }} by @${{ github.event.pull_request.user.login }}'
+run-name: >-
+  ${{ github.event_name == 'merge_group' && 'Skipping a merge group' || format('Reviewing #{0} by @{1}',
+  github.event.pull_request.number, github.event.pull_request.user.login) }}
 
 on:
+  # A repository with a merge queue waits on every required workflow to report on each group it builds.
+  merge_group: {}
   # The review skips a draft, and marking it ready fires none of the default types, so `ready_for_review` is what
   # reviews it.
   pull_request:
@@ -16,6 +20,9 @@ permissions: {}
 
 jobs:
   review:
+    # The pull request was reviewed before it joined the queue, so a merge group skips the review, which counts as
+    # passing.
+    if: "github.event_name == 'pull_request'"
     uses: 'spence-com-au/claude-code-action/.github/workflows/claude.yaml@master'
     permissions:
       contents: 'read'
