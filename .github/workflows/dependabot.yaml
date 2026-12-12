@@ -2,7 +2,6 @@
 name: 'Dependabot'
 
 on:
-  # A repository with a merge queue waits on every required workflow to report on each group it builds.
   merge_group: {}
   pull_request: {}
 
@@ -18,7 +17,6 @@ jobs:
     # This approves the pull request, so it tests who triggered the run rather than who opened it: a person who pushes
     # to a Dependabot branch would otherwise have their commit approved for them. A re-run keeps the initial run's
     # `github.actor`, so `github.triggering_actor` is what stops a person re-running an earlier Dependabot run.
-    # A merge group has no pull request to approve, so it skips the job, which counts as passing.
     if: >-
       github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' && github.triggering_actor ==
       'dependabot[bot]'

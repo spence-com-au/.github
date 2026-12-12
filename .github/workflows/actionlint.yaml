@@ -2,7 +2,6 @@
 name: 'Actionlint'
 
 on:
-  # A repository with a merge queue waits on every required workflow to report on each group it builds.
   merge_group: {}
   pull_request: {}
   push:
