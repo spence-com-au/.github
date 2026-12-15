@@ -3,9 +3,10 @@
 - **Open a pull request; `master` is protected.** A direct push is rejected rather than queued, so branch, push the
   branch and open the PR with
   `gh api repos/{owner}/{repo}/pulls -f title=<title> -f head=<branch> -f base=master -F body=@<file>`. This rule names
-  `gh api`'s REST form throughout rather than `gh pr create` and the other `gh pr` commands, because those go through
-  GitHub's GraphQL API, which a Claude Code cloud session refuses with a 403
-  ([anthropics/claude-code#101282](https://github.com/anthropics/claude-code/issues/101282)). What the protection
+  `gh api`'s REST form rather than `gh pr create` and the other `gh pr` commands, because those go through GitHub's
+  GraphQL API, which a Claude Code cloud session refuses with a 403
+  ([anthropics/claude-code#101282](https://github.com/anthropics/claude-code/issues/101282)). Auto-merge is the
+  exception: its REST route exists only inside a cloud session, so the rule names both forms there. What the protection
   requires is deliberately not restated here, read it from `gh api repos/{owner}/{repo}/branches/master/protection` and
   `gh api repos/{owner}/{repo}/rulesets`, either of which may be the one in force. The approval comes from Claude, which
   the organization's [Common workflows ruleset](https://github.com/organizations/spence-com-au/settings/rules/25534190)
