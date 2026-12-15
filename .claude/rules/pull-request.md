@@ -39,9 +39,10 @@
     keys a file by its name alone, so give the two states different names, as `search-before.png` and
     `search-after.png`, and pass `state` as `before` for `master`'s and `after` for the branch's so the comment pairs
     them: one name uploaded under both states keeps only the last. Upload a retaken one under the same filename, which
-    replaces it in place, and once the PR is open send it to the branch as well, or the next push copies the branch's
-    older one back over it. Keep a `caption` to plain ASCII, since `…` or `é` is refused. Then call `promote` when the
-    PR opens, to move the staged ones onto it, or `comment` after uploading to an open one, to list the new ones.
+    replaces it in place, and once the PR is open upload it a second time with `branch` as well as with `pr`, the one
+    exception to that either-or, or the next push copies the branch's older one back over it. Keep `sign_upload_url`'s
+    `caption` to plain ASCII, since `…` or `é` is refused. Then call `promote` when the PR opens, to move the staged
+    ones onto it, or `comment` after uploading to an open one, to list the new ones.
   - **When the check never appears.** The App only reports `Check for visuals` on a repository linked to an uploads.sh
     workspace, and the organization's ruleset requires it, so a pull request in an unlinked one waits on it until
     someone merges it past the rules. `repo_link_status` answers `none` for an unlinked repository. A workspace links
