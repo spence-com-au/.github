@@ -48,9 +48,9 @@
   - **When the check never appears.** The App only reports `Check for visuals` on a repository linked to an uploads.sh
     workspace, and the organization's ruleset requires it, so a pull request in an unlinked one waits on it until
     someone merges it past the rules. `repo_link_status` answers `none` for an unlinked repository. A workspace links
-    one the first time it calls `comment` or `promote`, or uploads, against one of its pull requests, or explicitly with
-    `uploads github link`, so ask the user before doing that on their behalf. Only an uploads.sh account linked to a
-    GitHub account that can push to the repository can link it, and the [GitHub App](https://github.com/apps/uploads-sh)
-    must be installed on it too, since the check and the promotion of staged files when a pull request opens are the
-    App's. A repository linked to another workspace stays with it: `repo_link_status` answers `other`, and only
-    `uploads report` asks for it to be reassigned.
+    one the first time it calls `comment` or `promote`, or uploads, against one of its pull requests, and
+    `uploads github link` links one explicitly. Either way links it for good, so ask the user before doing it on their
+    behalf. Only an uploads.sh account linked to a GitHub account that can push to the repository can link it, and the
+    check still needs the [GitHub App](https://github.com/apps/uploads-sh) installed on it. A repository linked to
+    another workspace stays with it: `repo_link_status` answers `other`, and only `uploads report` asks for it to be
+    reassigned.
