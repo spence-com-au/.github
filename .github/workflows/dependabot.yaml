@@ -14,11 +14,15 @@ jobs:
 
     # A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
     # take no public repository and refuse a job without a container; a public one's are free, so they stay on
-    # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `catthehacker/ubuntu:gh-latest` has
-    # the `gh` both steps use.
+    # `ubuntu-latest`, where an empty `image` runs the job on the runner itself. `catthehacker/ubuntu:full-latest` is
+    # built to match GitHub's hosted image, so the job finds the same tools on either path. The image's default user is
+    # `runner`, and the job runs as root, as the runner expects of a job container that writes to the workspace it
+    # mounts.
     runs-on: >-
       ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux"]') || 'ubuntu-latest' }}
-    container: "${{ github.event.repository.private && 'catthehacker/ubuntu:gh-latest' || '' }}"
+    container:
+      image: "${{ github.event.repository.private && 'catthehacker/ubuntu:full-latest' || '' }}"
+      options: '--user root'
 
     # This approves the pull request, so it tests who triggered the run rather than who opened it: a person who pushes
     # to a Dependabot branch would otherwise have their commit approved for them. A re-run keeps the initial run's

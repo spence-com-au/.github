@@ -12,14 +12,16 @@ permissions:
 
 # A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
 # take no public repository and refuse a job without a container; a public one's are free, so they stay on
-# `ubuntu-latest`, where an empty `container` runs the job on the runner itself. The lint is a JavaScript action, which
-# runs on the runner's own Node, so any image would do, and `catthehacker/ubuntu:act-latest` is the one the actionlint
-# job uses.
+# `ubuntu-latest`, where an empty `image` runs the job on the runner itself. `catthehacker/ubuntu:full-latest` is built
+# to match GitHub's hosted image, so the job finds the same tools on either path. The image's default user is `runner`,
+# and the job runs as root, as the runner expects of a job container that writes to the workspace it mounts.
 jobs:
   markdownlint:
     runs-on: >-
       ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux"]') || 'ubuntu-latest' }}
-    container: "${{ github.event.repository.private && 'catthehacker/ubuntu:act-latest' || '' }}"
+    container:
+      image: "${{ github.event.repository.private && 'catthehacker/ubuntu:full-latest' || '' }}"
+      options: '--user root'
     steps:
       - uses: 'actions/checkout@v7.0.1'
       - uses: 'DavidAnson/markdownlint-cli2-action@v25.1.0'
