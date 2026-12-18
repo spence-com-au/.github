@@ -22,8 +22,22 @@ concurrency:
 jobs:
   claude:
     name: 'Claude Rules'
-    runs-on: 'ubuntu-latest'
+
+    # The organisation's Raspberry Pis refuse a job without a container. `node:26-trixie` has the Git the checkout and
+    # the sync use but no `gh`, so the job installs Debian's, as root since the job is root in the container.
+    runs-on:
+      - 'self-hosted'
+      - 'Linux'
+      - 'ARM64'
+    container: 'node:26-trixie'
     steps:
+      - name: 'Install gh'
+        env:
+          DEBIAN_FRONTEND: 'noninteractive'
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends gh
+
       - name: 'Mint a token'
         id: 'token'
         uses: 'actions/create-github-app-token@v3.4.0'
