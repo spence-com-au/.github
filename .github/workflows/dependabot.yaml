@@ -11,7 +11,14 @@ permissions:
 jobs:
   automerge:
     name: 'Automerge'
-    runs-on: 'ubuntu-latest'
+
+    # A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
+    # take no public repository and refuse a job without a container; a public one's are free, so they stay on
+    # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `catthehacker/ubuntu:gh-latest` has
+    # the `gh` both steps use.
+    runs-on: >-
+      ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux"]') || 'ubuntu-latest' }}
+    container: "${{ github.event.repository.private && 'catthehacker/ubuntu:gh-latest' || '' }}"
 
     # This approves the pull request, so it tests who triggered the run rather than who opened it: a person who pushes
     # to a Dependabot branch would otherwise have their commit approved for them. A re-run keeps the initial run's

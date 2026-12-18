@@ -10,15 +10,28 @@ on:
 permissions:
   contents: 'read'
 
+# A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
+# take no public repository and refuse a job without a container; a public one's are free, so they stay on
+# `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `catthehacker/ubuntu:act-latest` has
+# the Git the checkout uses.
 jobs:
   actionlint:
-    runs-on: 'ubuntu-latest'
+    runs-on: >-
+      ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux"]') || 'ubuntu-latest' }}
+    container: "${{ github.event.repository.private && 'catthehacker/ubuntu:act-latest' || '' }}"
     steps:
       - name: 'Checkout'
         uses: 'actions/checkout@v7.0.1'
 
       # The organisation's ruleset requires this of every repository, but actionlint fails when it finds no workflows to
-      # lint, so a repository without any of its own skips it rather than failing.
+      # lint, so a repository without any of its own skips it rather than failing. actionlint's own image carries the
+      # shellcheck and pyflakes it runs over the workflows' scripts, so every runner lints alike. `-format` writes each
+      # error as a workflow command, which GitHub draws as an annotation on its line, and the runner passes `args` to
+      # `docker run` as a command line, so the double quotes keep the template one argument.
       - name: 'Lint the workflows'
         if: "hashFiles('.github/workflows/*.yml', '.github/workflows/*.yaml') != ''"
-        uses: 'raven-actions/actionlint@v2.3.0'
+        uses: 'docker://rhysd/actionlint:latest'
+        with:
+          args: >-
+            -format "{{range .}}::error
+            file={{.Filepath}},line={{.Line}},col={{.Column}}::{{.Message}}{{println}}{{end}}"
