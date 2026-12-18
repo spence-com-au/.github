@@ -55,5 +55,4 @@ simply the way the surrounding files and commits read. What follows is the defau
 - **Skip the Oxford comma.** "foo, bar and baz", never "foo, bar, and baz".
 - **A title takes title case, a heading sentence case.** A title is a document's top-level `# H1`, a heading is every
   level below it, and sentence case is the easier of the two to write consistently across the many headings a document
-  carries. This reaches the `# H1` only: a commit subject keeps its sentence case, and a PR or issue title is no title
-  in this sense.
+  carries. This reaches the `# H1` only: a commit subject or a PR or issue title is no title in this sense.
