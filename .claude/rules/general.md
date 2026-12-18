@@ -12,21 +12,12 @@ simply the way the surrounding files and commits read. What follows is the defau
 - **Reach for a library or a built-in before reimplementing a solved problem.** A repository's own internal libraries
   count the same as a dependency, and its adoption, testing and recent activity weigh the cost of owning it, since an
   unmaintained dependency is code you did not write but still own.
-- **Derive a value rather than transcribing it.** An ID, port or path is read from wherever it is authoritative, not
-  copied into a second place. A copy earns its place only where deriving it cannot work or would be too slow, and then
-  only if something fails when it and the source disagree.
-- **Expose only the flags, options and settings strictly needed.** Adding an option later is backwards compatible but
-  removing one is not, so a knob is cheap to add when something finally needs it and expensive to take away once callers
-  depend on it — hold it back until then.
 - **Simplify aggressively.** Prefer the shorter form when it says the same thing, consolidate duplicates rather than
   letting parallel copies drift, and drop compatibility nothing depends on yet. A change that adds words without adding
   meaning is not an improvement.
 
 ## Testing
 
-- **A missing prerequisite fails; an inapplicable test is deselected, never skipped.** A skip reads exactly like a pass,
-  so a fixture that skips what it cannot reach hides the half of the suite that never ran. Deselect what does not apply
-  so it is never counted, and read the skip count before believing a suite that passed easily.
 - **A test shows the presence of bugs, never their absence.** A green suite means the cases you thought to write passed,
   not that the code is correct, so read coverage as a record of what was checked rather than proof that it works, and
   weigh a test by the bug it would have caught rather than the lines it touches.
@@ -61,16 +52,9 @@ simply the way the surrounding files and commits read. What follows is the defau
   capture or commit.
 - **Pad Markdown table columns to the widest cell**, write the separator row as `|-----|` and count widths in characters
   rather than bytes.
-- **Link to an anchor rather than naming a heading in prose.** `[Git](#git)`, not "the Git section".
+- **Link to an anchor rather than naming a heading in prose.** `[Testing](#testing)`, not "the Testing section".
 - **Skip the Oxford comma.** "foo, bar and baz", never "foo, bar, and baz".
 - **A title takes title case, a heading sentence case.** A title is a document's top-level `# H1`, a heading is every
   level below it, and sentence case is the easier of the two to write consistently across the many headings a document
-  carries. This reaches the `# H1` only: a commit subject keeps the sentence case [Git](#git) sets, and a PR or issue
-  title is no title in this sense.
-
-## Git
-
-- **One logical change per commit.** Stage the paths you touched rather than the whole tree, and split a branch that has
-  grown past one idea.
-- **Imperative subject, prose body wrapped at 72.** Sentence case, no conventional-commit prefix, no trailing full stop,
-  backticks around identifiers. The body explains why; the diff already says what.
+  carries. This reaches the `# H1` only: a commit subject keeps its sentence case, and a PR or issue title is no title
+  in this sense.
