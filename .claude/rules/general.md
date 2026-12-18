@@ -50,7 +50,7 @@ simply the way the surrounding files and commits read. What follows is the defau
   of plain fields.
 - **Quote the evidence a claim rests on.** A claim that cannot be checked cannot be falsified, so name the identifier,
   capture or commit.
-- **Pad Markdown table columns to the widest cell** and count widths in characters rather than bytes.
+- **Pad Markdown table columns to the widest cell** and count widths in display columns rather than bytes.
 - **Link to an anchor rather than naming a heading in prose.** `[Testing](#testing)`, not "the Testing section".
 - **Skip the Oxford comma.** "foo, bar and baz", never "foo, bar, and baz".
 - **A title takes title case, a heading sentence case.** A title is a document's top-level `# H1`, a heading is every
