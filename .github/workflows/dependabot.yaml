@@ -12,13 +12,13 @@ jobs:
   automerge:
     name: 'Automerge'
 
-    # A private repository's hosted minutes are billed, so its jobs run on the organisation's Raspberry Pis, which take
-    # no public repository and refuse a job without a container; a public one's are free, so they stay on
-    # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `node:26-trixie` has no `gh`, so
-    # the job installs Debian's there, as root, where `ubuntu-latest` already has it.
+    # A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
+    # take no public repository and refuse a job without a container; a public one's are free, so they stay on
+    # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `catthehacker/ubuntu:act-latest`
+    # has no `gh`, so the job installs Ubuntu's there, as root, where `ubuntu-latest` already has it.
     runs-on: >-
-      ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux", "ARM64"]') || 'ubuntu-latest' }}
-    container: "${{ github.event.repository.private && 'node:26-trixie' || '' }}"
+      ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux"]') || 'ubuntu-latest' }}
+    container: "${{ github.event.repository.private && 'catthehacker/ubuntu:act-latest' || '' }}"
 
     # This approves the pull request, so it tests who triggered the run rather than who opened it: a person who pushes
     # to a Dependabot branch would otherwise have their commit approved for them. A re-run keeps the initial run's
