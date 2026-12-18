@@ -24,9 +24,9 @@ simply the way the surrounding files and commits read. What follows is the defau
 
 ## Testing
 
-- **A missing prerequisite fails; only an inapplicable test is skipped.** A skip reads exactly like a pass, so a fixture
-  that skips what it cannot reach hides the half of the suite that never ran. Deselect what does not apply so it is
-  never counted, and read the skip count before believing a suite that passed easily.
+- **A missing prerequisite fails; an inapplicable test is deselected, never skipped.** A skip reads exactly like a pass,
+  so a fixture that skips what it cannot reach hides the half of the suite that never ran. Deselect what does not apply
+  so it is never counted, and read the skip count before believing a suite that passed easily.
 - **A test shows the presence of bugs, never their absence.** A green suite means the cases you thought to write passed,
   not that the code is correct, so read coverage as a record of what was checked rather than proof that it works, and
   weigh a test by the bug it would have caught rather than the lines it touches.
