@@ -13,8 +13,8 @@ permissions:
 # A private repository's hosted minutes are billed, so its jobs run on the organisation's self-hosted runners, which
 # take no public repository and refuse a job without a container; a public one's are free, so they stay on
 # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `pnpm/setup` installs pnpm and the Node
-# the repository asks for, so the image needs little of its own, and `catthehacker/ubuntu:act-latest` is the one every
-# other job uses.
+# the repository asks for, so the image needs little of its own, and `catthehacker/ubuntu:act-latest` is the one the
+# actionlint job uses.
 jobs:
   prettier:
     runs-on: >-
