@@ -22,24 +22,8 @@ concurrency:
 jobs:
   claude:
     name: 'Claude Rules'
-
-    # A private repository's hosted minutes are billed, so its jobs run on the organisation's Raspberry Pis, which take
-    # no public repository and refuse a job without a container; a public one's are free, so they stay on
-    # `ubuntu-latest`, where an empty `container` runs the job on the runner itself. `node:26-trixie` has the Git the
-    # checkout and the sync use but no `gh`, so the job installs Debian's there, as root, where `ubuntu-latest` already
-    # has it.
-    runs-on: >-
-      ${{ github.event.repository.private && fromJSON('["self-hosted", "Linux", "ARM64"]') || 'ubuntu-latest' }}
-    container: "${{ github.event.repository.private && 'node:26-trixie' || '' }}"
+    runs-on: 'ubuntu-latest'
     steps:
-      - name: 'Install gh'
-        if: 'github.event.repository.private'
-        env:
-          DEBIAN_FRONTEND: 'noninteractive'
-        run: |
-          apt-get update
-          apt-get install --yes --no-install-recommends gh
-
       - name: 'Mint a token'
         id: 'token'
         uses: 'actions/create-github-app-token@v3.4.0'
