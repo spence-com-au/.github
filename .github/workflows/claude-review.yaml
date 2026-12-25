@@ -18,6 +18,7 @@ jobs:
   review:
     uses: 'spence-com-au/claude-code-action/.github/workflows/claude.yaml@master'
     permissions:
+      checks: 'read'
       contents: 'read'
       id-token: 'write'
       pull-requests: 'write'
